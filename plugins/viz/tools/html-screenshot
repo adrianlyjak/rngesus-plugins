@@ -1,0 +1,164 @@
+#!/usr/bin/env node
+
+// Take a screenshot using Playwright.
+//
+// Usage:
+//   html-screenshot <file-or-url> [options]
+//
+// Examples:
+//   html-screenshot page.html
+//   html-screenshot page.html -o shot.png -w 375 -h 812
+//   html-screenshot https://example.com -o example.png
+//   html-screenshot page.html --full-page
+//
+// Options:
+//   -o, --output <path>    Output PNG path (default: <input>.png or screenshot.png for URLs)
+//   -w, --width <px>       Viewport width (default: 1280)
+//   -h, --height <px>      Viewport height (default: 800)
+//   -t, --timeout <secs>   Navigation timeout in seconds (default: 30)
+//   --full-page            Capture the full scrollable page
+//   --wait <ms>            Extra wait after load in milliseconds (default: 0)
+//   --device-scale <n>     Device scale factor (default: 1)
+
+const { execSync, spawn } = require("child_process");
+const path = require("path");
+const fs = require("fs");
+
+// --- Ensure playwright is available ---
+function ensurePlaywright() {
+  try {
+    require.resolve("playwright");
+  } catch {
+    console.error("Installing playwright...");
+    execSync("npm install --no-save playwright 2>&1", {
+      cwd: __dirname,
+      stdio: "inherit",
+    });
+  }
+
+  // Check if browsers are installed by trying to find the chromium executable
+  const pw = require("playwright");
+  const browserPath = pw.chromium.executablePath();
+  if (!browserPath || !fs.existsSync(browserPath)) {
+    console.error("Installing Playwright Chromium browser...");
+    execSync("npx playwright install chromium 2>&1", {
+      cwd: __dirname,
+      stdio: "inherit",
+    });
+  }
+}
+
+// --- Parse args ---
+const args = process.argv.slice(2);
+
+if (args.length === 0 || args[0] === "--help") {
+  const lines = fs.readFileSync(__filename, "utf8").split("\n");
+  const helpStart = lines.findIndex((l) => l.startsWith("// Usage:"));
+  const helpEnd = lines.findIndex(
+    (l, i) => i > helpStart && !l.startsWith("//")
+  );
+  console.log(
+    lines
+      .slice(helpStart, helpEnd)
+      .map((l) => l.replace(/^\/\/ ?/, ""))
+      .join("\n")
+  );
+  process.exit(args.length === 0 ? 1 : 0);
+}
+
+const opts = {
+  input: args[0],
+  output: "",
+  width: 1280,
+  height: 800,
+  timeout: 30,
+  fullPage: false,
+  wait: 0,
+  deviceScale: 1,
+};
+
+for (let i = 1; i < args.length; i++) {
+  switch (args[i]) {
+    case "-o":
+    case "--output":
+      opts.output = args[++i];
+      break;
+    case "-w":
+    case "--width":
+      opts.width = parseInt(args[++i], 10);
+      break;
+    case "-h":
+    case "--height":
+      opts.height = parseInt(args[++i], 10);
+      break;
+    case "-t":
+    case "--timeout":
+      opts.timeout = parseInt(args[++i], 10);
+      break;
+    case "--full-page":
+      opts.fullPage = true;
+      break;
+    case "--wait":
+      opts.wait = parseInt(args[++i], 10);
+      break;
+    case "--device-scale":
+      opts.deviceScale = parseFloat(args[++i]);
+      break;
+    default:
+      console.error(`Unknown option: ${args[i]}`);
+      process.exit(1);
+  }
+}
+
+// --- Resolve input ---
+let url;
+if (/^https?:\/\//.test(opts.input)) {
+  url = opts.input;
+  if (!opts.output) opts.output = "screenshot.png";
+} else {
+  const abs = path.resolve(opts.input);
+  if (!fs.existsSync(abs)) {
+    console.error(`Error: File not found: ${opts.input}`);
+    process.exit(1);
+  }
+  url = `file://${abs}`;
+  if (!opts.output) opts.output = opts.input.replace(/\.html$/, "") + ".png";
+}
+
+// --- Run ---
+async function main() {
+  ensurePlaywright();
+  const { chromium } = require("playwright");
+
+  const browser = await chromium.launch();
+  try {
+    const context = await browser.newContext({
+      viewport: { width: opts.width, height: opts.height },
+      deviceScaleFactor: opts.deviceScale,
+    });
+    const page = await context.newPage();
+
+    await page.goto(url, {
+      waitUntil: "networkidle",
+      timeout: opts.timeout * 1000,
+    });
+
+    if (opts.wait > 0) {
+      await page.waitForTimeout(opts.wait);
+    }
+
+    await page.screenshot({
+      path: opts.output,
+      fullPage: opts.fullPage,
+    });
+
+    console.log(opts.output);
+  } finally {
+    await browser.close();
+  }
+}
+
+main().catch((err) => {
+  console.error(`Error: ${err.message}`);
+  process.exit(1);
+});

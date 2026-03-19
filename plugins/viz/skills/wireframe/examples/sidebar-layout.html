@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard — Sidebar Layout Wireframe</title>
+  <link rel="stylesheet" href="{WIREFRAME_CSS}">
+  <style>
+    body { display: grid; grid-template-columns: 220px 1fr; grid-template-rows: auto 1fr; min-height: 100vh; }
+    nav { grid-column: 1 / -1; }
+    aside { border-top: none; }
+    main { padding: 24px; background: #fff; }
+    .stats { grid-template-columns: repeat(3, 1fr); }
+  </style>
+</head>
+<body>
+  <nav>
+    <ul>
+      <li><strong>Acme App</strong></li>
+      <li><a href="#">Dashboard</a></li>
+      <li><a href="#">Settings</a></li>
+      <li><a href="#">Profile</a></li>
+    </ul>
+  </nav>
+
+  <aside>
+    <h3>Navigation</h3>
+    <ul style="list-style:none; padding:0;">
+      <li><a href="#">Overview</a></li>
+      <li><a href="#">Analytics</a></li>
+      <li><a href="#">Reports</a></li>
+      <li><a href="#">Team</a></li>
+      <li><a href="#">Billing</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <h1>Dashboard</h1>
+    <p>Overview of recent activity and key metrics.</p>
+
+    <div class="grid stats mb-lg">
+      <article>
+        <h3>Users</h3>
+        <p style="font-size:28px; font-weight:700;">1,247</p>
+        <small>+12% from last month</small>
+      </article>
+      <article>
+        <h3>Revenue</h3>
+        <p style="font-size:28px; font-weight:700;">$34,500</p>
+        <small>+8% from last month</small>
+      </article>
+      <article>
+        <h3>Orders</h3>
+        <p style="font-size:28px; font-weight:700;">342</p>
+        <small>-3% from last month</small>
+      </article>
+    </div>
+
+    <section>
+      <h2>Recent Orders</h2>
+      <table>
+        <thead>
+          <tr><th>Order</th><th>Customer</th><th>Amount</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>#1042</td><td>Jane Cooper</td><td>$125.00</td><td>Shipped</td></tr>
+          <tr><td>#1041</td><td>Wade Warren</td><td>$89.50</td><td>Processing</td></tr>
+          <tr><td>#1040</td><td>Esther Howard</td><td>$432.00</td><td>Delivered</td></tr>
+          <tr><td>#1039</td><td>Cameron Diaz</td><td>$67.25</td><td>Shipped</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

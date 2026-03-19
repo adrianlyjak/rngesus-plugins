@@ -1,0 +1,118 @@
+/* wireframe.css — intentionally schematic styling for wireframes */
+
+/* Reset */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Base */
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #333;
+  background: #fff;
+  padding: 0;
+}
+
+/* Semantic blocks get light gray fill + border */
+header, footer, nav, aside, section, article, main, fieldset, dialog {
+  border: 1px solid #ccc;
+  background: #f8f8f8;
+  padding: 12px 16px;
+}
+
+/* Nested blocks lighten up to avoid gray-on-gray mud */
+article article, section section, main section, main article, aside section {
+  background: #fff;
+}
+
+/* Headings */
+h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+h2 { font-size: 20px; font-weight: 600; margin-bottom: 6px; }
+h3 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+h4, h5, h6 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+
+/* Paragraphs and lists */
+p, ul, ol { margin-bottom: 8px; }
+ul, ol { padding-left: 20px; }
+li { margin-bottom: 2px; }
+
+/* Links */
+a { color: #555; text-decoration: underline; }
+
+/* Buttons */
+button, [role="button"], input[type="submit"] {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid #999;
+  background: #eee;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: inherit;
+}
+button.primary, [role="button"].primary {
+  background: #ccc;
+  font-weight: 600;
+}
+
+/* Form inputs */
+input, textarea, select {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #bbb;
+  background: #fff;
+  font-size: 14px;
+  font-family: inherit;
+  margin-bottom: 8px;
+}
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 4px;
+  color: #555;
+}
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+th, td { padding: 8px 10px; border: 1px solid #ccc; text-align: left; font-size: 14px; }
+th { background: #eee; font-weight: 600; }
+
+/* Nav as horizontal bar */
+nav ul { list-style: none; display: flex; gap: 16px; padding: 0; margin: 0; }
+nav a { text-decoration: none; }
+
+/* Cards (article) */
+article { margin-bottom: 12px; }
+
+/* Image placeholders — use a div with class="placeholder" */
+.placeholder {
+  background: #e0e0e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-size: 13px;
+  min-height: 100px;
+  border: 1px dashed #bbb;
+}
+
+/* Small muted text for annotations */
+small, .muted { color: #999; font-size: 12px; }
+
+/* Utility: simple grid (use with grid-template-columns in inline style or page CSS) */
+.grid { display: grid; gap: 12px; }
+
+/* Utility: flex row */
+.row { display: flex; gap: 12px; align-items: center; }
+
+/* Utility: spacing */
+.gap-sm { gap: 8px; }
+.gap-md { gap: 16px; }
+.gap-lg { gap: 24px; }
+.p-sm { padding: 8px; }
+.p-md { padding: 16px; }
+.p-lg { padding: 24px; }
+.mb-sm { margin-bottom: 8px; }
+.mb-md { margin-bottom: 16px; }
+.mb-lg { margin-bottom: 24px; }

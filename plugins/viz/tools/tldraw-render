@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Render a .tldr file to PNG using tldraw-cli
+# Usage: tldraw-render <file.tldr> [--output <output.png>]
+
+if [ $# -lt 1 ]; then
+  echo "Usage: tldraw-render <file.tldr> [--output <output.png>]"
+  exit 1
+fi
+
+INPUT="$1"
+shift
+
+if [ ! -f "$INPUT" ]; then
+  echo "Error: File not found: $INPUT"
+  exit 1
+fi
+
+if [[ "$INPUT" != *.tldr ]]; then
+  echo "Error: Expected .tldr file, got: $INPUT"
+  exit 1
+fi
+
+# Parse optional --output flag
+OUTPUT="${INPUT%.tldr}.png"
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --output|-o)
+      OUTPUT="$2"
+      shift 2
+      ;;
+    *)
+      echo "Unknown option: $1"
+      exit 1
+      ;;
+  esac
+done
+
+# Check for npx
+if ! command -v npx &>/dev/null; then
+  echo "Error: npx not found. Install Node.js first."
+  exit 1
+fi
+
+# tldraw-cli --output expects a directory, not a file path
+OUTPUT_DIR="$(dirname "$OUTPUT")"
+OUTPUT_BASENAME="$(basename "${INPUT%.tldr}")"
+
+# Render using tldraw-cli
+npx @kitschpatrol/tldraw-cli export "$INPUT" --format png --output "$OUTPUT_DIR" 2>&1
+
+# tldraw-cli names output based on input filename
+ACTUAL_OUTPUT="$OUTPUT_DIR/${OUTPUT_BASENAME}.png"
+if [ "$ACTUAL_OUTPUT" != "$OUTPUT" ] && [ -f "$ACTUAL_OUTPUT" ]; then
+  mv "$ACTUAL_OUTPUT" "$OUTPUT"
+fi
+
+echo "$OUTPUT"

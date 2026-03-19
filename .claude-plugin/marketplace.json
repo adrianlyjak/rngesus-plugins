@@ -1,0 +1,16 @@
+{
+  "name": "rngesus",
+  "owner": {
+    "name": "Adrian Lyjak"
+  },
+  "metadata": {
+    "description": "rngesus's Claude Code plugins"
+  },
+  "plugins": [
+    {
+      "name": "viz",
+      "source": "./plugins/viz",
+      "description": "D2 diagrams and HTML wireframes with visual iteration"
+    }
+  ]
+}
