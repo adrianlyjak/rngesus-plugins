@@ -1,6 +1,6 @@
 {
-  "name": "maintain",
-  "description": "Project maintenance — CI upgrades, dependency management, best practices boilerplate",
+  "name": "ci",
+  "description": "CI/CD maintenance — GitHub Actions upgrades, dependency management, best practices",
   "version": "0.1.0",
   "author": {
     "name": "Adrian Lyjak"

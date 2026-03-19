@@ -13,9 +13,9 @@
       "description": "D2 diagrams and HTML wireframes with visual iteration"
     },
     {
-      "name": "maintain",
-      "source": "./plugins/maintain",
-      "description": "Project maintenance — CI upgrades, dependency management, best practices boilerplate"
+      "name": "ci",
+      "source": "./plugins/ci",
+      "description": "CI/CD maintenance — GitHub Actions upgrades, dependency management, best practices"
     }
   ]
 }
