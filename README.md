@@ -7,7 +7,7 @@ A personal plugin marketplace for [Claude Code](https://claude.com/claude-code).
 ```shell
 /plugin marketplace add adrianlyjak/rngesus-plugins
 /plugin install viz@rngesus
-/plugin install tidy@rngesus
+/plugin install maintain@rngesus
 ```
 
 ## Plugins
@@ -15,7 +15,7 @@ A personal plugin marketplace for [Claude Code](https://claude.com/claude-code).
 | Plugin | Skills | Description |
 |--------|--------|-------------|
 | **viz** | `/viz:diagram`, `/viz:wireframe` | D2 diagrams and HTML wireframes with visual iteration |
-| **tidy** | `/tidy:tidy-actions` | Repo tidying — GitHub Actions upgrades, simplification, speed optimization |
+| **maintain** | `/maintain:tidy-actions` | Project maintenance — CI upgrades, dependency management, best practices |
 
 ## viz
 
@@ -31,7 +31,7 @@ Create schematic HTML wireframes with a shared stylesheet, iterating via headles
 
 **Prerequisites**: Node.js (Playwright auto-installs on first run)
 
-## tidy
+## maintain
 
 ### tidy-actions
 

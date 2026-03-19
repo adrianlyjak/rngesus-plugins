@@ -13,9 +13,9 @@
       "description": "D2 diagrams and HTML wireframes with visual iteration"
     },
     {
-      "name": "tidy",
-      "source": "./plugins/tidy",
-      "description": "Repo tidying — GitHub Actions upgrades, dependency maintenance"
+      "name": "maintain",
+      "source": "./plugins/maintain",
+      "description": "Project maintenance — CI upgrades, dependency management, best practices boilerplate"
     }
   ]
 }

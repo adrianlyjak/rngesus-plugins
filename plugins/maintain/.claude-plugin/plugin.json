@@ -1,6 +1,6 @@
 {
-  "name": "tidy",
-  "description": "Repo tidying skills — GitHub Actions upgrades, dependency maintenance",
+  "name": "maintain",
+  "description": "Project maintenance — CI upgrades, dependency management, best practices boilerplate",
   "version": "0.1.0",
   "author": {
     "name": "Adrian Lyjak"
